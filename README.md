@@ -6,8 +6,8 @@
 
 Building production-shaped ML, LLM, and multi-agent security systems — verified against real, live infrastructure, not left as design docs.
 
-[![Portfolio](https://img.shields.io/badge/Portfolio-8_Projects-blueviolet?style=flat-square)](https://github.com/sugarhillconsultants)
-[![Incidents Documented](https://img.shields.io/badge/Incidents_Documented-~100-orange?style=flat-square)](#)
+[![Portfolio](https://img.shields.io/badge/Portfolio-9_Projects-blueviolet?style=flat-square)](https://github.com/sugarhillconsultants)
+[![Incidents Documented](https://img.shields.io/badge/Incidents_Documented-100-orange?style=flat-square)](#)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](#)
 
 </div>
@@ -44,7 +44,7 @@ Orchestrates specialist agents that call three other projects in this portfolio 
 ![Incidents](https://img.shields.io/badge/Incidents-11_documented-orange?style=flat-square)
 
 ### [AI Red-Teaming / Adversarial AI Testing Platform](https://github.com/sugarhillconsultants/ai-redteam-platform)
-Three-tier adversarial testing platform built on Microsoft's real PyRIT framework — OWASP-taxonomy testing, obfuscation attacks, the published Crescendo multi-turn technique, and agent-manipulation testing against a real planner. Found a genuine planner-level vulnerability; confirmed the target's defense-in-depth design fully contained it.
+Three-tier adversarial testing platform built on Microsoft's real PyRIT framework — OWASP-taxonomy testing, obfuscation attacks, the published Crescendo multi-turn technique, and agent-manipulation testing against a real planner. Found a genuine planner-level vulnerability; confirmed the target's defense-in-depth design fully contained it. Its gateway tier then found 15 ways to get classified text past the Self-Hosted LLM Platform's routing policy, all closed by the fix it justified.
 
 ![PyRIT](https://img.shields.io/badge/PyRIT-Microsoft-5C2D91?style=flat-square)
 ![OWASP](https://img.shields.io/badge/OWASP-LLM_Top_10-000000?style=flat-square)
@@ -89,6 +89,15 @@ LoRA fine-tuning with dataset versioning, an F1-gated model registry, and verifi
 
 The foundation: deployment, canary rollouts, drift monitoring, and credential-free multi-cloud CI/CD.
 
+### [Self-Hosted LLM Platform](https://github.com/sugarhillconsultants/self-hosted-llm-platform)
+An open-weight model (Qwen2.5-7B on vLLM) served on AWS EKS, built in Terraform, with Karpenter GPU nodes and KEDA scale-to-zero. A gateway routes by policy, keeps classified text in the cluster, and falls back to the Claude API. A CI eval gate blocks prompt regressions; Grafana, Tempo and an alert watch it run. Its own red-team found 15 ways to get classified text to the API (0 after the fix), and the whole build cost about $34 of AWS. On cost alone, one GPU beats Claude Haiku only above ~284,000 requests a day: self-hosting pays for keeping data in-house.
+
+![vLLM](https://img.shields.io/badge/vLLM-Qwen2.5--7B-30A2FF?style=flat-square)
+![EKS](https://img.shields.io/badge/AWS_EKS-Karpenter_%2B_KEDA-FF9900?style=flat-square&logo=amazonaws&logoColor=white)
+![Terraform](https://img.shields.io/badge/Terraform-7B42BC?style=flat-square&logo=terraform&logoColor=white)
+![Status](https://img.shields.io/badge/Status-Verified_on_EKS-brightgreen?style=flat-square)
+![Incidents](https://img.shields.io/badge/Incidents-19_documented-orange?style=flat-square)
+
 ### [Log Anomaly Detection Platform](https://github.com/sugarhillconsultants/log-anomaly-platform)
 JWT-secured FastAPI service serving a fine-tuned Hugging Face model, with a live canary rollout (10%→50%→100%) gated on real-time Application Insights telemetry and automatic rollback.
 
@@ -116,13 +125,13 @@ Population Stability Index drift detection and a Streamlit dashboard monitoring 
 
 ---
 
-## Why these eight, together
+## Why these nine, together
 
 The foundational projects show what determines whether an ML system is trustworthy in production: a deployment pipeline with no stored cloud credential, a fine-tuning pipeline that can reject its own output, a canary rollout with automated rollback logic, monitoring that detects drift, retrieval measured with real metrics, and a data platform that enforces classification at the cell level against a real distributed cluster. One link in that chain, drift triggering retraining, is built but not yet connected. The capstone shows you how to find that kind of gap.
 
-The security projects ask a harder question: **what happens when an AI agent is the one calling all of this, and can its defenses withstand attack?** The Multi-Agent Security Platform checks authorization *before* dispatch, not after. The Red-Teaming Platform then attacks it with PyRIT and Microsoft’s published Crescendo technique. In a small test, hidden text steered the planner on every adversarial alert, and the authorization layer blocked every unauthorized request anyway. The planner can still be steered. The defense contained the attack and did not remove the weakness.
+The security projects ask a harder question: **what happens when an AI agent is the one calling all of this, and can its defenses withstand attack?** The Multi-Agent Security Platform checks authorization *before* dispatch, not after. The Red-Teaming Platform then attacks it with PyRIT and Microsoft’s published Crescendo technique. In a small test, hidden text steered the planner on every adversarial alert, and the authorization layer blocked every unauthorized request anyway. The planner can still be steered. The defense contained the attack and did not remove the weakness. The Self-Hosted LLM Platform puts the same question to infrastructure: its promise that classified text never reaches a third-party API held for the documented label and failed for 15 other spellings of it, until the red-team found them.
 
-Across all eight repositories there are more than 80 documented incidents, many of them the projects catching their own mistakes: false positives, flawed test controls, overclaimed results. That self-correcting discipline is the real point, more than any technology choice.
+Across all nine repositories there are 100 documented incidents, many of them the projects catching their own mistakes: false positives, flawed test controls, overclaimed results. That self-correcting discipline is the real point, more than any technology choice.
 
 <div align="center">
 
