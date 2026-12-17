@@ -6,8 +6,8 @@
 
 Building production-shaped ML, LLM, and multi-agent security systems — verified against real, live infrastructure, not left as design docs.
 
-[![Portfolio](https://img.shields.io/badge/Portfolio-9_Projects-blueviolet?style=flat-square)](https://github.com/sugarhillconsultants)
-[![Incidents Documented](https://img.shields.io/badge/Incidents_Documented-100-orange?style=flat-square)](#)
+[![Portfolio](https://img.shields.io/badge/Portfolio-10_Projects-blueviolet?style=flat-square)](https://github.com/sugarhillconsultants)
+[![Incidents Documented](https://img.shields.io/badge/Incidents_Documented-105-orange?style=flat-square)](#)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](#)
 
 </div>
@@ -34,6 +34,15 @@ Every project below is deployed against real infrastructure and documents the ac
 ## 🔐 Security & Multi-Agent AI Systems
 
 The most current, differentiated work — agentic systems with real defenses, and a dedicated project that attacks those defenses to prove they hold.
+
+### [Secure Enterprise Agentic AI](https://github.com/sugarhillconsultants/secure-agentic-workflows) *(in progress)*
+Enterprise-pattern AI agents for regulated back-office work and security response. Agents act only under a named employee's delegated identity or a narrow workload identity, every tool call is checked by policy-as-code at the server itself, consequential actions need human approval bound to the exact action, and side effects happen exactly once, even across a crash. Milestone 1 (the control plane) passes 17/17 live checks. Differential testing against an independent re-implementation, 62,100 cases, caught a fail-open authorization bug before release.
+
+![MCP](https://img.shields.io/badge/MCP-2026--07--28-blue?style=flat-square)
+![OPA](https://img.shields.io/badge/OPA-policy_as_code-7D9199?style=flat-square)
+![Keycloak](https://img.shields.io/badge/Keycloak-RFC_8693_token_exchange-4D4D4D?style=flat-square)
+![Status](https://img.shields.io/badge/Status-Milestone_1_of_5_verified-yellow?style=flat-square)
+![Incidents](https://img.shields.io/badge/Incidents-5_documented-orange?style=flat-square)
 
 ### [Multi-Agent Security Operations Platform](https://github.com/sugarhillconsultants/multi-agent-security-platform)
 Orchestrates specialist agents that call three other projects in this portfolio as real MCP tools, gated by a pre-dispatch authorization layer that decides *whether to even attempt* a request — not just filtering results after the fact. Includes a live, Claude-verified prompt-injection guardrail and agent-reasoning layer.
@@ -125,13 +134,13 @@ Population Stability Index drift detection and a Streamlit dashboard monitoring 
 
 ---
 
-## Why these nine, together
+## Why these ten, together
 
 The foundational projects show what determines whether an ML system is trustworthy in production: a deployment pipeline with no stored cloud credential, a fine-tuning pipeline that can reject its own output, a canary rollout with automated rollback logic, monitoring that detects drift, retrieval measured with real metrics, and a data platform that enforces classification at the cell level against a real distributed cluster. One link in that chain, drift triggering retraining, is built but not yet connected. The capstone shows you how to find that kind of gap.
 
-The security projects ask a harder question: **what happens when an AI agent is the one calling all of this, and can its defenses withstand attack?** The Multi-Agent Security Platform checks authorization *before* dispatch, not after. The Red-Teaming Platform then attacks it with PyRIT and Microsoft’s published Crescendo technique. In a small test, hidden text steered the planner on every adversarial alert, and the authorization layer blocked every unauthorized request anyway. The planner can still be steered. The defense contained the attack and did not remove the weakness. The Self-Hosted LLM Platform puts the same question to infrastructure: its promise that classified text never reaches a third-party API held for the documented label and failed for 15 other spellings of it, until the red-team found them.
+The security projects ask a harder question: **what happens when an AI agent is the one calling all of this, and can its defenses withstand attack?** The Multi-Agent Security Platform checks authorization *before* dispatch, not after. The Red-Teaming Platform then attacks it with PyRIT and Microsoft’s published Crescendo technique. In a small test, hidden text steered the planner on every adversarial alert, and the authorization layer blocked every unauthorized request anyway. The planner can still be steered. The defense contained the attack and did not remove the weakness. The Self-Hosted LLM Platform puts the same question to infrastructure: its promise that classified text never reaches a third-party API held for the documented label and failed for 15 other spellings of it, until the red-team found them. Secure Enterprise Agentic AI turns those lessons into a design: policy that fails closed, tested against an independent re-implementation of itself.
 
-Across all nine repositories there are 100 documented incidents, many of them the projects catching their own mistakes: false positives, flawed test controls, overclaimed results. That self-correcting discipline is the real point, more than any technology choice.
+Across all ten repositories there are 105 documented incidents, many of them the projects catching their own mistakes: false positives, flawed test controls, overclaimed results. That self-correcting discipline is the real point, more than any technology choice.
 
 <div align="center">
 
